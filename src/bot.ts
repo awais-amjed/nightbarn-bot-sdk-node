@@ -65,7 +65,7 @@ export interface PanelOptions {
   readonly onlyFor?: string;
 
   /**
-   * This is the bot's current panel — a player while it plays. Rift draws it in
+   * This is the bot's current panel — a player while it plays. Nightbarn draws it in
    * the bar above the channel's message box rather than in the history, while
    * the bot is connected, so it does not scroll away. Redraw with `live: false`
    * (or leave it out) when it stops being current. WIRE.md §5.
@@ -75,7 +75,7 @@ export interface PanelOptions {
   /**
    * The voice channel a live panel plays to. It is then the call's: everyone
    * who can see that channel may read and press it, even from outside the
-   * channel it was posted in, and Rift shows it to the people in the call in
+   * channel it was posted in, and Nightbarn shows it to the people in the call in
    * every channel they read. Check a press came from somebody in the call all
    * the same. Ignored without `live`; a server from before it ignores it too,
    * and keeps the panel to its channel's readers. WIRE.md §5.
@@ -316,9 +316,9 @@ export class Bot {
 
   /**
    * Offer suggestions while somebody types one of this bot's commands —
-   * the rows Rift shows above the composer for `/play thats so tr`.
+   * the rows Nightbarn shows above the composer for `/play thats so tr`.
    *
-   * Only for a command the manifest marks `suggest: true`; Rift asks for no
+   * Only for a command the manifest marks `suggest: true`; Nightbarn asks for no
    * other. Return up to ten `{label, value}`: the label is the row, and picking
    * it sends `/<command> <value>`, which then arrives through {@link listen}
    * like anything typed.
@@ -384,11 +384,11 @@ export class Bot {
       try {
         this.#onError(botError);
       } catch (thrown) {
-        console.error(`[rift] onError threw: ${messageOf(thrown)}`);
+        console.error(`[nightbarn] onError threw: ${messageOf(thrown)}`);
       }
       return;
     }
-    console.error(`[rift] ${botError.message}`);
+    console.error(`[nightbarn] ${botError.message}`);
   }
 
   /**
@@ -726,7 +726,7 @@ export class Bot {
    * arrives. A music bot is unaffected: playing is the half that never needed
    * a grant.
    *
-   * Needs `@joinrift/rtc-node`, which is an optional dependency and is imported
+   * Needs `@nightbarn/rtc-node`, which is an optional dependency and is imported
    * only by this call. A text bot never loads a WebRTC stack.
    */
   joinVoice(channelId: string, options?: VoiceOptions): Promise<VoiceConnection> {

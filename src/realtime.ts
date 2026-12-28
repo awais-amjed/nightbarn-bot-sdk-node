@@ -1,5 +1,5 @@
 /**
- * Listening to a Rift server's Realtime, in as little code as that takes.
+ * Listening to a Nightbarn server's Realtime, in as little code as that takes.
  *
  * A bot used to ask the server for new messages every two seconds — its own,
  * its DMs, and one query per channel it watched. The database announces all of

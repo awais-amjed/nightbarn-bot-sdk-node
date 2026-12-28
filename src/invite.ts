@@ -7,7 +7,11 @@
  *
  * - `<server-url>#<code>` — the plain form.
  * - `rift://join#<server-url>#<code>` — what a landing page hands the app.
- * - `https://joinrift.app/join#<server-url>#<code>` — the clickable one.
+ * - `https://nightbarn.app/join#<server-url>#<code>` — the clickable one.
+ *
+ * The wrapper's own address is never looked at, so invites made while the app
+ * was called Rift (`https://joinrift.app/join#…`) and `nightbarn://` links work
+ * the same.
  *
  * A bot takes any of them, which is the point: the admin sends the same link
  * they would send a person, and the bot's config is that link rather than a

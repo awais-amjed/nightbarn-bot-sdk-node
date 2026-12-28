@@ -39,7 +39,7 @@ function seal(plaintext: string, key: Buffer): { ciphertext: string; nonce: stri
  * The conversation key shared with one peer.
  *
  * Pure ECDH, so it needs nothing but the two public halves and never leaves
- * this process. A peer who has not opened Rift yet has published no chat key
+ * this process. A peer who has not opened Nightbarn yet has published no chat key
  * and cannot be talked to at all — the same wall a person hits.
  */
 export function deriveDmKey(identity: ChatIdentity, peerChatPublicKey: string): Buffer {

@@ -28,7 +28,7 @@ import { announcePlace } from './voice_location.ts';
  * channel key. Until some member has been in the channel, there is no key and
  * `get_channel_token` says so rather than letting the bot join inaudibly.
  *
- * The media itself is `@joinrift/rtc-node`'s, imported here and nowhere else and
+ * The media itself is `@nightbarn/rtc-node`'s, imported here and nowhere else and
  * only when {@link Bot.joinVoice} is called. That is why it is an optional
  * dependency rather than a real one: a bot that answers `/echo` should not
  * install a WebRTC stack it never loads, and most bots are that bot. It is
@@ -48,7 +48,7 @@ interface RtcE2EEManager {
   keyProvider?: { setSharedKey(key: Uint8Array, keyIndex: number): void };
 }
 
-/** The shape of `@joinrift/rtc-node` this file uses, so the rest stays typed. */
+/** The shape of `@nightbarn/rtc-node` this file uses, so the rest stays typed. */
 interface RtcModule {
   Room: new () => RtcRoom;
   AudioSource: new (sampleRate: number, channels: number) => RtcAudioSource;
@@ -215,7 +215,7 @@ export class VoiceConnection {
   }
 
   /**
-   * The room, `@joinrift/rtc-node`'s `Room`, for anything this class does not
+   * The room, `@nightbarn/rtc-node`'s `Room`, for anything this class does not
    * wrap: a bot allowed to hear reads its members' tracks here.
    */
   get room(): unknown {
@@ -250,7 +250,7 @@ export class VoiceConnection {
     if (!this.#connected) throw new BotError('this connection has left its room');
     const participant = this.#room.localParticipant;
     if (!participant) {
-      throw new BotError('@joinrift/rtc-node gave this room no local participant to publish as');
+      throw new BotError('@nightbarn/rtc-node gave this room no local participant to publish as');
     }
 
     let stopped!: (value: typeof STOPPED) => void;
@@ -416,7 +416,7 @@ export async function joinVoice(
   // the native side requires. Trying and failing is worse than not trying: it
   // leaves the bot inaudible with a stack trace instead of a rule.
   //
-  // So the rule is the slot, and Rift's clients read a bot's key from 0 for
+  // So the rule is the slot, and Nightbarn's clients read a bot's key from 0 for
   // exactly this reason (`livekit_e2ee.dart`). Slot 0 is where `connect` put it
   // via `keyProviderOptions.sharedKey`; this is the same key again, said out
   // loud, so the agreement is written down in both places rather than resting
@@ -427,7 +427,7 @@ export async function joinVoice(
     // Through a cast, so a release that moved it would otherwise fail
     // nowhere: the key set at connect, and no rotation followed after it.
     await room.disconnect().catch(() => {});
-    throw new BotError('@joinrift/rtc-node has no key provider where this SDK looks for one');
+    throw new BotError('@nightbarn/rtc-node has no key provider where this SDK looks for one');
   }
   holdMediaKey(provider, media);
 
@@ -439,7 +439,7 @@ export async function joinVoice(
     BOT_KEY_INDEX,
     session,
   );
-  const onError = options.onError ?? ((error: BotError) => console.error(`[rift] ${error.message}`));
+  const onError = options.onError ?? ((error: BotError) => console.error(`[nightbarn] ${error.message}`));
   followMediaKey({
     channelId,
     held: media,
@@ -708,14 +708,14 @@ export function grantAllowsSubscribe(token: string): boolean {
 }
 
 /**
- * `@joinrift/rtc-node`, or an error that says what to install.
+ * `@nightbarn/rtc-node`, or an error that says what to install.
  *
  * A bare "Cannot find module" from a dynamic import inside a dependency is one
  * of the less helpful things a runtime says, and the fix here is one command.
  */
 async function loadRtc(): Promise<RtcModule> {
   try {
-    return (await import('@joinrift/rtc-node')) as unknown as RtcModule;
+    return (await import('@nightbarn/rtc-node')) as unknown as RtcModule;
   } catch (error) {
     // "Not installed" only when it is not: on Alpine, or with a native binding
     // missing or mismatched, the package is there and the import fails all
@@ -723,12 +723,12 @@ async function loadRtc(): Promise<RtcModule> {
     const e = error as { code?: string; message?: string };
     const missing =
       (e.code === 'ERR_MODULE_NOT_FOUND' || e.code === 'MODULE_NOT_FOUND') &&
-      (e.message ?? '').includes('@joinrift/rtc-node');
+      (e.message ?? '').includes('@nightbarn/rtc-node');
     throw new BotError(
       missing
-        ? 'Voice needs @joinrift/rtc-node, which this package does not install by ' +
-            'default. Run: npm install @joinrift/rtc-node'
-        : `@joinrift/rtc-node is installed but would not load: ${e.message ?? String(error)}`,
+        ? 'Voice needs @nightbarn/rtc-node, which this package does not install by ' +
+            'default. Run: npm install @nightbarn/rtc-node'
+        : `@nightbarn/rtc-node is installed but would not load: ${e.message ?? String(error)}`,
       undefined,
       { cause: error },
     );

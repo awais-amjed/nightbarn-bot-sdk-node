@@ -1,24 +1,30 @@
-# @joinrift/bot-sdk
+# @nightbarn/bot-sdk
 
-Write a bot for [Rift](https://joinrift.app) in TypeScript: commands, replies,
-live panels, DMs, and voice, against any self-hosted Rift server.
+Write a bot for [Nightbarn](https://nightbarn.app) in TypeScript: commands, replies,
+live panels, DMs, and voice, against any self-hosted Nightbarn server.
 
 A bot is an ordinary member whose identity lives in a file instead of a phone.
 It signs in the same way, sits under the same permissions, and can never read
 more than it has been granted. Channels stay end-to-end encrypted; a bot only
 reads a channel if an admin hands it that channel's key.
 
+Nightbarn was called Rift until December 2026, and this package
+`@joinrift/bot-sdk`. To move a bot over, install `@nightbarn/bot-sdk` (and
+`@nightbarn/rtc-node` if it plays in calls) in place of the `@joinrift` ones and
+change the names it imports. Nothing else changes: the seed and the saved config
+stay as they are, and it is still the same bot on its server.
+
 ## Quick start
 
 ```bash
-npm install @joinrift/bot-sdk
+npm install @nightbarn/bot-sdk
 ```
 
 It has no dependencies of its own and ships with its types. Node 22.18 or
 newer runs a `.ts` file directly, so a bot needs no build step either.
 
 ```ts
-import { Bot, BotSession, args, command } from '@joinrift/bot-sdk';
+import { Bot, BotSession, args, command } from '@nightbarn/bot-sdk';
 
 // First run: join with a bot invite from the server's admin.
 const session = await BotSession.join({ invite, seed, username: 'echo' });
@@ -55,7 +61,7 @@ node example/echo_bot.ts <url> <anonKey> <serverId> <seedFile>
 Voice needs one optional dependency, loaded only when a bot joins a call:
 
 ```bash
-npm install @joinrift/rtc-node
+npm install @nightbarn/rtc-node
 ```
 
 That is LiveKit's Node SDK with native bindings that publish in stereo;
@@ -93,7 +99,7 @@ npm run typecheck
 ```
 
 Includes `test/wire.test.ts`, which checks this package byte for byte against
-test vectors generated from the Rift app's own crypto — the two implementations
+test vectors generated from the Nightbarn app's own crypto — the two implementations
 never read each other's code, so agreeing on the vectors is what "compatible"
 means.
 

@@ -38,11 +38,11 @@ export class BotError extends Error {
   }
 }
 
-/** The length of a seed: 32 bytes, as every other Rift tool reads one. */
+/** The length of a seed: 32 bytes, as every other Nightbarn tool reads one. */
 export const SEED_BYTES = 32;
 
 /**
- * A bot's connection to one self-hosted Rift server.
+ * A bot's connection to one self-hosted Nightbarn server.
  *
  * There is no bot API to speak of, which is the point: a bot authenticates the
  * way a person does, over the same `login` function, and is subject to the same

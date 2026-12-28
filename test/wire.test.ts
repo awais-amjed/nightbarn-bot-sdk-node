@@ -234,9 +234,17 @@ test('the app-scheme form keeps the wrapper off the server URL', () => {
 });
 
 test('the clickable form', () => {
-  const invite = parseInvite('https://joinrift.app/join#https://x.supabase.co#dead99');
+  const invite = parseInvite('https://nightbarn.app/join#https://x.supabase.co#dead99');
   assert.equal(invite?.serverUrl, 'https://x.supabase.co');
   assert.equal(invite?.inviteCode, 'dead99');
+});
+
+test('an invite from before the rename, and the new app scheme', () => {
+  for (const wrapper of ['https://joinrift.app/join', 'nightbarn://join']) {
+    const invite = parseInvite(`${wrapper}#https://x.supabase.co#dead99`);
+    assert.equal(invite?.serverUrl, 'https://x.supabase.co', wrapper);
+    assert.equal(invite?.inviteCode, 'dead99', wrapper);
+  }
 });
 
 test('a trailing slash on the server URL is dropped', () => {

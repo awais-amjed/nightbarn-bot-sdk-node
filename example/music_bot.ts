@@ -2,7 +2,7 @@
 // with a panel to stop it. Roughly the thing people ask for first, and the
 // reason `joinVoice` exists.
 //
-//   npm install @joinrift/rtc-node         # voice is an optional peer
+//   npm install @nightbarn/rtc-node         # voice is an optional peer
 //   node example/music_bot.ts <url> <anonKey> <serverId> <seedFile>
 //
 // Needs `ffmpeg` on PATH. This package has no opinion about codecs — it
@@ -217,7 +217,7 @@ await bot.listen(async (message) => {
   }
 });
 
-// Rift knows none of these verbs. `summon` and `dismiss` are what the *author*
+// Nightbarn knows none of these verbs. `summon` and `dismiss` are what the *author*
 // says a command means, and the client acts on them — which is why `/stop` and
 // `/disconnect` are two commands here rather than one: stopping a track and
 // leaving the room are different things to want, and somebody who wanted quiet

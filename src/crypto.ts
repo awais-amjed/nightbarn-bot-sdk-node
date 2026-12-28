@@ -179,8 +179,10 @@ export function toBase58(bytes: Buffer): string {
  * `localhost` is a constant and not the server's address — see
  * `crypto_repository_identity.dart` for the long version. GoTrue refuses most
  * real addresses, and the two fields exist so a *wallet* can say which site is
- * asking; Rift has no wallet, and the key is derived per `(host, serverId)` and
+ * asking; Nightbarn has no wallet, and the key is derived per `(host, serverId)` and
  * posted only to the host it was derived for.
+ *
+ * "Sign in to Rift." is part of what is signed and keeps the app's old name.
  */
 export function signSiws(identity: ServerIdentity): { message: string; signature: string } {
   const address = toBase58(identity.publicKey);

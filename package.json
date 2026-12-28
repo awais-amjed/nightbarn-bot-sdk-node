@@ -1,17 +1,17 @@
 {
-  "name": "@joinrift/bot-sdk",
+  "name": "@nightbarn/bot-sdk",
   "version": "0.2.5",
   "license": "Apache-2.0",
-  "description": "Write a Rift bot. Auth, commands, replies, panels and voice against a self-hosted server.",
+  "description": "Write a Nightbarn bot. Auth, commands, replies, panels and voice against a self-hosted server.",
   "keywords": [
-    "rift",
+    "nightbarn",
     "bot",
     "sdk",
     "chat",
     "voice",
     "end-to-end-encryption"
   ],
-  "homepage": "https://joinrift.app",
+  "homepage": "https://nightbarn.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/awais-amjed/rift-bot-sdk-node.git"
@@ -38,15 +38,15 @@
     "test": "node --test test/*.test.ts"
   },
   "peerDependencies": {
-    "@joinrift/rtc-node": "^1.1.0"
+    "@nightbarn/rtc-node": "^1.1.0"
   },
   "peerDependenciesMeta": {
-    "@joinrift/rtc-node": {
+    "@nightbarn/rtc-node": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@joinrift/rtc-node": "^1.1.0",
+    "@nightbarn/rtc-node": "^1.1.0",
     "@types/node": "^22.20.5",
     "typescript": "^7.0.2"
   }

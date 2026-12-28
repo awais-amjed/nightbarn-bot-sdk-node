@@ -10,7 +10,7 @@
 /**
  * How many key slots LiveKit's ring holds.
  *
- * Rift addresses keys by channel key *version* and maps them on as
+ * Nightbarn addresses keys by channel key *version* and maps them on as
  * `version % KEY_RING_SIZE`. Every client has to use the same number, or a
  * sender encrypts into a slot its listeners do not read — a call where
  * everybody connects, every track publishes, and nobody hears anyone, with no

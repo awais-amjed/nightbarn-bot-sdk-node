@@ -14,7 +14,7 @@
   "homepage": "https://nightbarn.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/awais-amjed/rift-bot-sdk-node.git"
+    "url": "git+https://github.com/awais-amjed/nightbarn-bot-sdk-node.git"
   },
   "type": "module",
   "exports": {

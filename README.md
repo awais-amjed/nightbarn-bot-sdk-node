@@ -107,10 +107,10 @@ means.
 
 | Repository | What it is |
 |---|---|
-| [`rift`](https://github.com/awais-amjed/rift) | the app — Flutter client for desktop, mobile and web |
-| [`rift-self-host`](https://github.com/awais-amjed/rift-self-host) | a server anyone can run — where a bot lives |
-| **`rift-bot-sdk-node`** | this: the TypeScript SDK for building bots |
-| [`rift-bot-sdk-rust`](https://github.com/awais-amjed/rift-bot-sdk-rust) | the Rust SDK, whose bots also play in stereo |
+| [`nightbarn`](https://github.com/awais-amjed/nightbarn) | the app — Flutter client for desktop, mobile and web |
+| [`nightbarn-self-host`](https://github.com/awais-amjed/nightbarn-self-host) | a server anyone can run — where a bot lives |
+| **`nightbarn-bot-sdk-node`** | this: the TypeScript SDK for building bots |
+| [`nightbarn-bot-sdk-rust`](https://github.com/awais-amjed/nightbarn-bot-sdk-rust) | the Rust SDK, whose bots also play in stereo |
 
 ## License
 
